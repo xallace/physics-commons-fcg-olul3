@@ -1,0 +1,89 @@
+{
+  "schema_version": "fcg-olul-calibration-v1",
+  "benchmark_id": "FCG-OLUL-3",
+  "dataset_file": "data/nasa_ol_ul_v2.json",
+  "dataset_sha256": "b3bc30109824fb8aa3179df14a93d78a5e17fcf45c4cc3a29ddb609a02ba0443",
+  "evaluation_mode": "retrospective_public_nasa_tables",
+  "independence_statement": "Every material constant in data/nasa_ol_ul_v2.json and every load-interaction constant below is taken directly from primary constant-amplitude, static-fracture, or load-interaction literature prior to and independently of the 61 scored variable-amplitude lives (Dawicke 1997 Tables 1-2; Phillips 1999 Tables 3 & 5). Only the per-series Paris prefactor C is calibrated inside predict_series() from ca_records.",
+  "bundled_baselines": {
+    "submissions/baseline_paris.py": {
+      "solver_sha256": "1ccde2b06f0644b92a3e115edd16919696bf05d2c0857f5f031885a90806b539",
+      "model": "Linear Paris law with threshold (no load interaction)",
+      "ca_fitted_per_series": [
+        {
+          "name": "C",
+          "units": "in / (cycle * (ksi*sqrt(in))^m)",
+          "method": "45-step bisection on mean CA life from ca_records only (submissions/_fcg_common.py:calibrate_paris_C)"
+        }
+      ],
+      "fixed_interaction_parameters": []
+    },
+    "submissions/baseline_wheeler.py": {
+      "solver_sha256": "d0c99c996aa5a906391b15b06254c49b1e8cdd05139a9f37bcd722c21ff0e715",
+      "model": "Wheeler plastic-zone retardation model",
+      "ca_fitted_per_series": [
+        {
+          "name": "C",
+          "units": "in / (cycle * (ksi*sqrt(in))^m)",
+          "method": "45-step bisection on mean CA life from ca_records only"
+        }
+      ],
+      "fixed_interaction_parameters": [
+        {
+          "name": "m_W",
+          "value": 1.43,
+          "units": "dimensionless",
+          "source": "Wheeler, O. E. (1972), Spectrum Loading and Crack Growth, J. Basic Eng. 94(1):181-186 (published shaping exponent for D6ac steel).",
+          "independence": "Published 25 years prior to Dawicke (1997) on an unrelated steel alloy; never tuned on FCG-OLUL-3 VA lives."
+        }
+      ]
+    },
+    "submissions/baseline_willenborg.py": {
+      "solver_sha256": "c5814ea6122ccd01e04ff832bdf015497619ce215f0b1df295e0a81eda57ffe4",
+      "model": "Generalized Willenborg retardation model (Gallagher 1974)",
+      "ca_fitted_per_series": [
+        {
+          "name": "C",
+          "units": "in / (cycle * (ksi*sqrt(in))^m)",
+          "method": "45-step bisection on mean CA life from ca_records only"
+        }
+      ],
+      "fixed_interaction_parameters": [
+        {
+          "name": "S_so",
+          "value": 2.3,
+          "units": "dimensionless (overload shut-off ratio K_OL,max / K_max)",
+          "source": "Johnson, W. S. (1980), NASA TM-81890 (NTRS 19800025270), Table 1, p. 24 (published shut-off ratio B = 2.3 for 2219-T851 aluminum in the Gallagher 1974 framework).",
+          "independence": "Published 17 years prior to Dawicke (1997) on an unrelated 2219-T851 aluminum dataset; never tuned on FCG-OLUL-3 VA lives."
+        }
+      ]
+    },
+    "submissions/baseline_mod_willenborg.py": {
+      "solver_sha256": "31e0f40068c90276d8356ddb5db4b1bd89beb2eec4f4a8ead792ff5ae0a09c56",
+      "model": "Underload-Modified Willenborg / Johnson MPYZ retardation factor",
+      "ca_fitted_per_series": [
+        {
+          "name": "C",
+          "units": "in / (cycle * (ksi*sqrt(in))^m)",
+          "method": "45-step bisection on mean CA life from ca_records only"
+        }
+      ],
+      "fixed_interaction_parameters": [
+        {
+          "name": "A",
+          "value": 1.0,
+          "units": "dimensionless (no-retardation overload ratio)",
+          "source": "Johnson, W. S. (1980), NASA TM-81890 (NTRS 19800025270), Eq. (8), pp. 11-14 & Table 1, p. 24.",
+          "independence": "Published 17 years prior to Dawicke (1997); never tuned on FCG-OLUL-3 VA lives."
+        },
+        {
+          "name": "B",
+          "value": 2.3,
+          "units": "dimensionless (shut-off overload ratio)",
+          "source": "Johnson, W. S. (1980), NASA TM-81890 (NTRS 19800025270), Eq. (8), pp. 11-14 & Table 1, p. 24; underload attenuation uses the parameter-free factor 1 / (1 - R_L) with R_L = S_UL / S_OL.",
+          "independence": "Published 17 years prior to Dawicke (1997) on 2219-T851 aluminum; zero ad-hoc underload coefficient."
+        }
+      ]
+    }
+  }
+}

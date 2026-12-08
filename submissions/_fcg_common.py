@@ -1,4 +1,16 @@
-"""Shared pure-stdlib M(T) fracture-mechanics helpers for FCG-OLUL-3 reference baselines."""
+"""Shared pure-stdlib M(T) fracture-mechanics helpers for FCG-OLUL-3 reference baselines.
+
+All load-interaction parameters are taken directly from primary literature independently of the
+61 scored variable-amplitude (VA) lives:
+  - Paris (baseline_paris.py): 0 interaction parameters (pure CA calibration).
+  - Wheeler (baseline_wheeler.py): shaping exponent m_W = 1.43 from Wheeler (1972), J. Basic Eng.
+    94(1):181-186 (published value for D6ac steel).
+  - Generalized Willenborg (baseline_willenborg.py): shut-off overload ratio S_so = 2.3 from
+    Johnson (1980), NASA TM-81890 (NTRS 19800025270), Table 1, p. 24 (Gallagher 1974 formulation).
+  - Underload-Modified Willenborg / Johnson MPYZ (baseline_mod_willenborg.py): Johnson (1980),
+    NASA TM-81890, Eq. (8) & Table 1 (pp. 11-14, 24), with A = 1.0, B = 2.3 and underload factor
+    1 / (1 - R_L) where R_L = S_UL / S_OL (no ad-hoc underload coefficient).
+"""
 
 import math
 
@@ -58,7 +70,7 @@ def calibrate_paris_C(meta, ca_records):
     return 0.5 * (lo + hi)
 
 
-def simulate_va(meta, C_val, a_init, ol_ratio, ul_ratio, model="paris", param=1.5, gamma_ul=0.0):
+def simulate_va(meta, C_val, a_init, ol_ratio, ul_ratio, model="paris", param=1.43):
     W = meta["W_in"]
     S_max = meta["S_max_ksi"]
     S_min = meta["R_base"] * S_max
@@ -75,7 +87,7 @@ def simulate_va(meta, C_val, a_init, ol_ratio, ul_ratio, model="paris", param=1.
     a_ol = -1.0
     rp_ol = 0.0
     K_ol_max = 0.0
-    ul_fac = 1.0
+    ul_denom = 1.0
     max_N = 15_000_000
 
     while N < max_N:
@@ -97,7 +109,18 @@ def simulate_va(meta, C_val, a_init, ol_ratio, ul_ratio, model="paris", param=1.
                 if a < a_ol + rp_ol:
                     K_req = K_ol_max * math.sqrt(max(1.0 - (a - a_ol) / max(rp_ol, 1e-9), 0.0))
                     phi_rw = max(1.0 - dK_th / max(dK, 1e-9), 0.0) / max(param - 1.0, 0.1)
-                    K_res = max(ul_fac * phi_rw * (K_req - Kmax), 0.0)
+                    K_res = max(phi_rw * (K_req - Kmax), 0.0)
+                    dK_eff = max(max(Kmax - K_res, 0.0) - max(Kmin - K_res, 0.0), 0.0)
+                else:
+                    dK_eff = dK
+                da = C_val * (max(dK_eff - dK_th, 0.0) ** m) if dK_eff > dK_th else 0.0
+            elif model == "johnson_mpyz":
+                # Johnson (1980), NASA TM-81890, Eq. (8):
+                # phi_R = (1 - dK_th / Kmax) / ((B/A - 1) * (1 - R_L)), A = 1.0, R_L = S_UL / S_OL.
+                if a < a_ol + rp_ol:
+                    K_req = K_ol_max * math.sqrt(max(1.0 - (a - a_ol) / max(rp_ol, 1e-9), 0.0))
+                    phi_r = max(1.0 - dK_th / max(Kmax, 1e-9), 0.0) / (max(param - 1.0, 0.1) * ul_denom)
+                    K_res = max(phi_r * (K_req - Kmax), 0.0)
                     dK_eff = max(max(Kmax - K_res, 0.0) - max(Kmin - K_res, 0.0), 0.0)
                 else:
                     dK_eff = dK
@@ -128,8 +151,9 @@ def simulate_va(meta, C_val, a_init, ol_ratio, ul_ratio, model="paris", param=1.
             a_ol = a
             rp_ol = (1.0 / (2.0 * math.pi)) * (K_ol / YS) ** 2
             K_ol_max = K_ol
-            if gamma_ul > 0.0 and S_ul < S_min:
-                ul_fac = max(0.0, 1.0 - gamma_ul * (S_min - S_ul) / max(S_ol - S_min, 1e-9))
+            if model == "johnson_mpyz":
+                R_L = S_ul / max(S_ol, 1e-9)
+                ul_denom = max(1.0 - R_L, 0.1)
             else:
-                ul_fac = 1.0
+                ul_denom = 1.0
     return max_N

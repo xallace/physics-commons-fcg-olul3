@@ -1,0 +1,686 @@
+{
+  "schema_version": "fcg-olul-v2",
+  "benchmark_id": "FCG-OLUL-3",
+  "sources": [
+    {
+      "ntrs_id": "19970015461",
+      "report_no": "NASA-CR-201668",
+      "authors": "Dawicke, David S.",
+      "year": 1997,
+      "title": "Overload and Underload Effects on the Fatigue Crack Growth Behavior of the 2024-T3 Aluminum Alloy",
+      "distribution": "PUBLIC (GOV_PUBLIC_USE_PERMITTED)",
+      "url": "https://ntrs.nasa.gov/citations/19970015461",
+      "role": "Primary experimental lives (41 Al 2024-T3 M(T) specimens: 6 CA, 18 OL, 17 OL+UL; Tables 1-2, pp. 8-9) and load-block definition (p. 2, Fig. 2 p. 5)."
+    },
+    {
+      "ntrs_id": "19990025560",
+      "report_no": "NASA/TM-1999-208995",
+      "authors": "Phillips, Edward P.",
+      "year": 1999,
+      "title": "Periodic Overload and Transport Spectrum Fatigue Crack Growth Tests of Ti62222STA and Al2024T3 Sheet",
+      "distribution": "PUBLIC (GOV_PUBLIC_USE_PERMITTED)",
+      "url": "https://ntrs.nasa.gov/citations/19990025560",
+      "role": "Primary experimental lives (29 Ti-62222-STA M(T) specimens: 3 CA, 18 OL, 8 OL+UL; Tables 3 & 5, pp. 9-10), tensile properties for Ti-62222-STA and Al 2024-T3 (Table 1, p. 7), and RT CA-precracked apparent fracture toughness for Ti-62222-STA (Table 4, p. 10)."
+    },
+    {
+      "ntrs_id": "19690025326",
+      "report_no": "NASA TN D-5390",
+      "authors": "Hudson, C. Michael",
+      "year": 1969,
+      "title": "Effect of Stress Ratio on Fatigue-Crack Growth in 7075-T6 and 2024-T3 Aluminum-Alloy Specimens",
+      "distribution": "PUBLIC (GOV_PUBLIC_USE_PERMITTED)",
+      "url": "https://ntrs.nasa.gov/citations/19690025326",
+      "role": "Independent CA crack-growth exponent (Forman n = 3.38 across R >= 0, p. 8) and residual-static-strength apparent toughness (mean k_c = 56.6 ksi*sqrt(in) = 62.2 MN/m^(3/2), p. 8 & Table III(b)) for 0.090-in Al 2024-T3 sheet (L-T)."
+    },
+    {
+      "ntrs_id": "19990041101",
+      "report_no": "NASA/TM-1999-209133",
+      "authors": "Newman, James C., Jr.",
+      "year": 1999,
+      "title": "Analyses of Fatigue Crack Growth and Closure Near Threshold Conditions for Large-Crack Behavior",
+      "distribution": "PUBLIC (GOV_PUBLIC_USE_PERMITTED)",
+      "url": "https://ntrs.nasa.gov/citations/19990041101",
+      "role": "Independent CA threshold for 2024-T3 sheet at R = 0 (Delta K_th approx. 3 MPa*sqrt(m) = 2.73 ksi*sqrt(in), p. 13)."
+    },
+    {
+      "ntrs_id": "20010032404",
+      "report_no": "NASA/TM-2001-210830",
+      "authors": "Smith, Stephen W. and Piascik, Robert S.",
+      "year": 2001,
+      "title": "Fatigue Crack Growth Characteristics of Thin Sheet Titanium Alloy Ti 6-2-2-2-2",
+      "distribution": "PUBLIC (GOV_PUBLIC_USE_PERMITTED)",
+      "url": "https://ntrs.nasa.gov/citations/20010032404",
+      "role": "Independent CA Paris exponents (24 C L-T/T-L: m = 2.6, p. 11 & Fig. 17; 177 C / 350 F T-L: m = 2.2, p. 11 & Fig. 18) and R = 0.10 thresholds (24 C L-T Table VI: 2.79 MPa*sqrt(m) = 2.54 ksi*sqrt(in); 177 C T-L Table V: 3.11 MPa*sqrt(m) = 2.83 ksi*sqrt(in), p. 20) for 0.065-in Ti-62222 sheet."
+    },
+    {
+      "ntrs_id": "20040110434",
+      "report_no": "NASA Langley (1996)",
+      "authors": "Brewer, William D., Bird, R. Keith, and Wallace, Terryl A.",
+      "year": 1996,
+      "title": "Titanium Alloys and Processing for High Speed Aircraft",
+      "distribution": "PUBLIC (GOV_PUBLIC_USE_PERMITTED)",
+      "url": "https://ntrs.nasa.gov/citations/20040110434",
+      "role": "Documents non-decreasing (increasing) fracture toughness trend from 24 C to 177 C (350 F) for thin-sheet HSCT titanium alloys (p. 3), supporting use of the measured RT K_c = 90.85 ksi*sqrt(in) from Phillips (1999) Table 4 as a documented conservative floor at 350 F."
+    }
+  ],
+  "series": {
+    "Al2024T3_RT": {
+      "source_ntrs": "19970015461",
+      "material": "Al 2024-T3 sheet (L-T)",
+      "temperature_F": 70.0,
+      "geometry": "M(T)",
+      "W_in": 3.0,
+      "B_in": 0.09,
+      "S_max_ksi": 10.0,
+      "R_base": 0.02,
+      "n_block": 2500,
+      "YS_ksi": 52.0,
+      "UTS_ksi": 72.0,
+      "Kc_ksi_sqrt_in": 56.6,
+      "m_paris": 3.38,
+      "dK_th_ksi_sqrt_in": 2.73,
+      "ca_calibration": [
+        {
+          "id": "Al_CA_1",
+          "a0_in": 0.5,
+          "cycles": 26764
+        },
+        {
+          "id": "Al_CA_2",
+          "a0_in": 0.5,
+          "cycles": 24417
+        },
+        {
+          "id": "Al_CA_3",
+          "a0_in": 0.5,
+          "cycles": 34628
+        },
+        {
+          "id": "Al_CA_4",
+          "a0_in": 0.5,
+          "cycles": 32936
+        },
+        {
+          "id": "Al_CA_5",
+          "a0_in": 0.5,
+          "cycles": 37484
+        },
+        {
+          "id": "Al_CA_6",
+          "a0_in": 0.5,
+          "cycles": 28088
+        }
+      ],
+      "va_tests": [
+        {
+          "id": "Al_OL_1.125_a",
+          "kind": "OL",
+          "a0_in": 0.5,
+          "ol_ratio": 1.125,
+          "ul_ratio": null,
+          "cycles": 53608
+        },
+        {
+          "id": "Al_OL_1.125_b",
+          "kind": "OL",
+          "a0_in": 0.5,
+          "ol_ratio": 1.125,
+          "ul_ratio": null,
+          "cycles": 52073
+        },
+        {
+          "id": "Al_OL_1.25",
+          "kind": "OL",
+          "a0_in": 0.5,
+          "ol_ratio": 1.25,
+          "ul_ratio": null,
+          "cycles": 101023
+        },
+        {
+          "id": "Al_OL_1.5_a",
+          "kind": "OL",
+          "a0_in": 0.5,
+          "ol_ratio": 1.5,
+          "ul_ratio": null,
+          "cycles": 397659
+        },
+        {
+          "id": "Al_OL_1.5_b",
+          "kind": "OL",
+          "a0_in": 0.5,
+          "ol_ratio": 1.5,
+          "ul_ratio": null,
+          "cycles": 373005
+        },
+        {
+          "id": "Al_OL_1.75",
+          "kind": "OL",
+          "a0_in": 0.5,
+          "ol_ratio": 1.75,
+          "ul_ratio": null,
+          "cycles": 1168164
+        },
+        {
+          "id": "Al_OL_2.0_a",
+          "kind": "OL",
+          "a0_in": 0.5,
+          "ol_ratio": 2.0,
+          "ul_ratio": null,
+          "cycles": 1930938
+        },
+        {
+          "id": "Al_OL_2.0_b",
+          "kind": "OL",
+          "a0_in": 0.5,
+          "ol_ratio": 2.0,
+          "ul_ratio": null,
+          "cycles": 2088070
+        },
+        {
+          "id": "Al_OL_2.25",
+          "kind": "OL",
+          "a0_in": 0.5,
+          "ol_ratio": 2.25,
+          "ul_ratio": null,
+          "cycles": 1750202
+        },
+        {
+          "id": "Al_OL_2.5",
+          "kind": "OL",
+          "a0_in": 0.5,
+          "ol_ratio": 2.5,
+          "ul_ratio": null,
+          "cycles": 865438
+        },
+        {
+          "id": "Al_OL_2.75",
+          "kind": "OL",
+          "a0_in": 0.5,
+          "ol_ratio": 2.75,
+          "ul_ratio": null,
+          "cycles": 330132
+        },
+        {
+          "id": "Al_OL_3.0_a",
+          "kind": "OL",
+          "a0_in": 0.5,
+          "ol_ratio": 3.0,
+          "ul_ratio": null,
+          "cycles": 97359
+        },
+        {
+          "id": "Al_OL_3.0_b",
+          "kind": "OL",
+          "a0_in": 0.5,
+          "ol_ratio": 3.0,
+          "ul_ratio": null,
+          "cycles": 120048
+        },
+        {
+          "id": "Al_OL_3.0_c",
+          "kind": "OL",
+          "a0_in": 0.5,
+          "ol_ratio": 3.0,
+          "ul_ratio": null,
+          "cycles": 147559
+        },
+        {
+          "id": "Al_OL_3.25",
+          "kind": "OL",
+          "a0_in": 0.5,
+          "ol_ratio": 3.25,
+          "ul_ratio": null,
+          "cycles": 47519
+        },
+        {
+          "id": "Al_OL_3.3",
+          "kind": "OL",
+          "a0_in": 0.5,
+          "ol_ratio": 3.3,
+          "ul_ratio": null,
+          "cycles": 7503
+        },
+        {
+          "id": "Al_OL_3.4",
+          "kind": "OL",
+          "a0_in": 0.5,
+          "ol_ratio": 3.4,
+          "ul_ratio": null,
+          "cycles": 2501
+        },
+        {
+          "id": "Al_OL_3.5",
+          "kind": "OL",
+          "a0_in": 0.5,
+          "ol_ratio": 3.5,
+          "ul_ratio": null,
+          "cycles": 2501
+        },
+        {
+          "id": "Al_OLUL_1.125_-1.0",
+          "kind": "OLUL",
+          "a0_in": 0.5,
+          "ol_ratio": 1.125,
+          "ul_ratio": -1.0,
+          "cycles": 33192
+        },
+        {
+          "id": "Al_OLUL_1.125_-2.0",
+          "kind": "OLUL",
+          "a0_in": 0.5,
+          "ol_ratio": 1.125,
+          "ul_ratio": -2.0,
+          "cycles": 29083
+        },
+        {
+          "id": "Al_OLUL_1.125_-3.0",
+          "kind": "OLUL",
+          "a0_in": 0.5,
+          "ol_ratio": 1.125,
+          "ul_ratio": -3.0,
+          "cycles": 20472
+        },
+        {
+          "id": "Al_OLUL_1.5_-0.25",
+          "kind": "OLUL",
+          "a0_in": 0.5,
+          "ol_ratio": 1.5,
+          "ul_ratio": -0.25,
+          "cycles": 345098
+        },
+        {
+          "id": "Al_OLUL_1.5_-0.5",
+          "kind": "OLUL",
+          "a0_in": 0.5,
+          "ol_ratio": 1.5,
+          "ul_ratio": -0.5,
+          "cycles": 294052
+        },
+        {
+          "id": "Al_OLUL_1.5_-1.0",
+          "kind": "OLUL",
+          "a0_in": 0.5,
+          "ol_ratio": 1.5,
+          "ul_ratio": -1.0,
+          "cycles": 195075
+        },
+        {
+          "id": "Al_OLUL_1.5_-1.5",
+          "kind": "OLUL",
+          "a0_in": 0.5,
+          "ol_ratio": 1.5,
+          "ul_ratio": -1.5,
+          "cycles": 135177
+        },
+        {
+          "id": "Al_OLUL_1.5_-2.0",
+          "kind": "OLUL",
+          "a0_in": 0.5,
+          "ol_ratio": 1.5,
+          "ul_ratio": -2.0,
+          "cycles": 85529
+        },
+        {
+          "id": "Al_OLUL_1.5_-2.5",
+          "kind": "OLUL",
+          "a0_in": 0.5,
+          "ol_ratio": 1.5,
+          "ul_ratio": -2.5,
+          "cycles": 42042
+        },
+        {
+          "id": "Al_OLUL_1.5_-3.0",
+          "kind": "OLUL",
+          "a0_in": 0.5,
+          "ol_ratio": 1.5,
+          "ul_ratio": -3.0,
+          "cycles": 25753
+        },
+        {
+          "id": "Al_OLUL_2.0_-1.0",
+          "kind": "OLUL",
+          "a0_in": 0.5,
+          "ol_ratio": 2.0,
+          "ul_ratio": -1.0,
+          "cycles": 660264
+        },
+        {
+          "id": "Al_OLUL_2.0_-2.0",
+          "kind": "OLUL",
+          "a0_in": 0.5,
+          "ol_ratio": 2.0,
+          "ul_ratio": -2.0,
+          "cycles": 160064
+        },
+        {
+          "id": "Al_OLUL_2.0_-3.0",
+          "kind": "OLUL",
+          "a0_in": 0.5,
+          "ol_ratio": 2.0,
+          "ul_ratio": -3.0,
+          "cycles": 30012
+        },
+        {
+          "id": "Al_OLUL_3.0_-0.5",
+          "kind": "OLUL",
+          "a0_in": 0.5,
+          "ol_ratio": 3.0,
+          "ul_ratio": -0.5,
+          "cycles": 52521
+        },
+        {
+          "id": "Al_OLUL_3.0_-1.0",
+          "kind": "OLUL",
+          "a0_in": 0.5,
+          "ol_ratio": 3.0,
+          "ul_ratio": -1.0,
+          "cycles": 20008
+        },
+        {
+          "id": "Al_OLUL_3.0_-2.0",
+          "kind": "OLUL",
+          "a0_in": 0.5,
+          "ol_ratio": 3.0,
+          "ul_ratio": -2.0,
+          "cycles": 12505
+        },
+        {
+          "id": "Al_OLUL_3.0_-3.0",
+          "kind": "OLUL",
+          "a0_in": 0.5,
+          "ol_ratio": 3.0,
+          "ul_ratio": -3.0,
+          "cycles": 12505
+        }
+      ],
+      "parameter_provenance": {
+        "YS_ksi": "52.0 ksi — Phillips (1999) NASA/TM-1999-208995 Table 1, p. 7 (NASA Langley L-T Al 2024-T3 sheet stock; Dawicke 1997 omits a tensile table).",
+        "UTS_ksi": "72.0 ksi — Phillips (1999) NASA/TM-1999-208995 Table 1, p. 7 (same NASA Langley sheet stock).",
+        "Kc_ksi_sqrt_in": "56.6 ksi*sqrt(in) (62.2 MN/m^(3/2)) — Hudson (1969) NASA TN D-5390, p. 8 & Table III(b), mean of 17 residual-static-strength tests on 0.090-in L-T Al 2024-T3 sheet. Replaces unverified v1 value 62.0.",
+        "m_paris": "3.38 (dimensionless) — Hudson (1969) NASA TN D-5390, p. 8, Forman least-squares exponent across R >= 0 CA tests on 0.090-in L-T Al 2024-T3 sheet.",
+        "dK_th_ksi_sqrt_in": "2.73 ksi*sqrt(in) (3.0 MPa*sqrt(m) / 1.098843425) — Newman (1999) NASA/TM-1999-209133, p. 13 (R = 0 threshold for 2024 aluminum sheet)."
+      }
+    },
+    "Ti62222STA_RT": {
+      "source_ntrs": "19990025560",
+      "material": "Ti-6Al-2Sn-2Zr-2Mo-2Cr STA sheet (L-T)",
+      "temperature_F": 70.0,
+      "geometry": "M(T)",
+      "W_in": 2.0,
+      "B_in": 0.065,
+      "S_max_ksi": 20.0,
+      "R_base": 0.1,
+      "n_block": 2500,
+      "YS_ksi": 172.0,
+      "UTS_ksi": 190.0,
+      "Kc_ksi_sqrt_in": 90.85,
+      "m_paris": 2.6,
+      "dK_th_ksi_sqrt_in": 2.54,
+      "ca_calibration": [
+        {
+          "id": "TiRT_CA_1",
+          "a0_in": 0.151,
+          "cycles": 52709
+        },
+        {
+          "id": "TiRT_CA_2",
+          "a0_in": 0.148,
+          "cycles": 52503
+        }
+      ],
+      "va_tests": [
+        {
+          "id": "TiRT_OL_1.5_a",
+          "kind": "OL",
+          "a0_in": 0.149,
+          "ol_ratio": 1.5,
+          "ul_ratio": null,
+          "cycles": 57522
+        },
+        {
+          "id": "TiRT_OL_1.5_b",
+          "kind": "OL",
+          "a0_in": 0.15,
+          "ol_ratio": 1.5,
+          "ul_ratio": null,
+          "cycles": 57522
+        },
+        {
+          "id": "TiRT_OL_1.75_a",
+          "kind": "OL",
+          "a0_in": 0.149,
+          "ol_ratio": 1.75,
+          "ul_ratio": null,
+          "cycles": 127550
+        },
+        {
+          "id": "TiRT_OL_1.75_b",
+          "kind": "OL",
+          "a0_in": 0.15,
+          "ol_ratio": 1.75,
+          "ul_ratio": null,
+          "cycles": 107542
+        },
+        {
+          "id": "TiRT_OL_2.0_a",
+          "kind": "OL",
+          "a0_in": 0.148,
+          "ol_ratio": 2.0,
+          "ul_ratio": null,
+          "cycles": 1506145
+        },
+        {
+          "id": "TiRT_OL_2.0_b",
+          "kind": "OL",
+          "a0_in": 0.15,
+          "ol_ratio": 2.0,
+          "ul_ratio": null,
+          "cycles": 1585633
+        },
+        {
+          "id": "TiRT_OL_2.5_a",
+          "kind": "OL",
+          "a0_in": 0.145,
+          "ol_ratio": 2.5,
+          "ul_ratio": null,
+          "cycles": 2671068
+        },
+        {
+          "id": "TiRT_OL_2.5_b",
+          "kind": "OL",
+          "a0_in": 0.171,
+          "ol_ratio": 2.5,
+          "ul_ratio": null,
+          "cycles": 2443476
+        },
+        {
+          "id": "TiRT_OL_3.0_a",
+          "kind": "OL",
+          "a0_in": 0.149,
+          "ol_ratio": 3.0,
+          "ul_ratio": null,
+          "cycles": 2395957
+        },
+        {
+          "id": "TiRT_OL_3.0_b",
+          "kind": "OL",
+          "a0_in": 0.15,
+          "ol_ratio": 3.0,
+          "ul_ratio": null,
+          "cycles": 1435573
+        },
+        {
+          "id": "TiRT_OL_3.5_a",
+          "kind": "OL",
+          "a0_in": 0.147,
+          "ol_ratio": 3.5,
+          "ul_ratio": null,
+          "cycles": 862844
+        },
+        {
+          "id": "TiRT_OL_3.5_b",
+          "kind": "OL",
+          "a0_in": 0.151,
+          "ol_ratio": 3.5,
+          "ul_ratio": null,
+          "cycles": 565225
+        },
+        {
+          "id": "TiRT_OLUL_2.5_-1.0",
+          "kind": "OLUL",
+          "a0_in": 0.151,
+          "ol_ratio": 2.5,
+          "ul_ratio": -1.0,
+          "cycles": 1926012
+        },
+        {
+          "id": "TiRT_OLUL_2.5_-2.0_a",
+          "kind": "OLUL",
+          "a0_in": 0.15,
+          "ol_ratio": 2.5,
+          "ul_ratio": -2.0,
+          "cycles": 1685673
+        },
+        {
+          "id": "TiRT_OLUL_2.5_-2.0_b",
+          "kind": "OLUL",
+          "a0_in": 0.15,
+          "ol_ratio": 2.5,
+          "ul_ratio": -2.0,
+          "cycles": 1635653
+        },
+        {
+          "id": "TiRT_OLUL_2.5_-3.0",
+          "kind": "OLUL",
+          "a0_in": 0.15,
+          "ol_ratio": 2.5,
+          "ul_ratio": -3.0,
+          "cycles": 1247998
+        }
+      ],
+      "parameter_provenance": {
+        "YS_ksi": "172.0 ksi — Phillips (1999) NASA/TM-1999-208995 Table 1, p. 7 (L-T Ti62222STA sheet, RT).",
+        "UTS_ksi": "190.0 ksi — Phillips (1999) NASA/TM-1999-208995 Table 1, p. 7 (L-T Ti62222STA sheet, RT).",
+        "Kc_ksi_sqrt_in": "90.85 ksi*sqrt(in) — Phillips (1999) NASA/TM-1999-208995 Table 4, p. 10, exact mean of the two CA-precracked static fracture tests (89.4 at 2a/W=0.16 and 92.3 at 2a/W=0.60).",
+        "m_paris": "2.6 (dimensionless) — Smith & Piascik (2001) NASA/TM-2001-210830, p. 11, p. 16 & Fig. 17 (0.065-in Ti 6-2-2-2-2 sheet at 24 C, L-T & T-L Paris-regime power law).",
+        "dK_th_ksi_sqrt_in": "2.54 ksi*sqrt(in) (2.79 MPa*sqrt(m) / 1.098843425) — Smith & Piascik (2001) NASA/TM-2001-210830, Table VI, p. 20 (L-T Ti 6-2-2-2-2 sheet at 24 C, constant R = 0.10)."
+      }
+    },
+    "Ti62222STA_350F": {
+      "source_ntrs": "19990025560",
+      "material": "Ti-6Al-2Sn-2Zr-2Mo-2Cr STA sheet (L-T)",
+      "temperature_F": 350.0,
+      "geometry": "M(T)",
+      "W_in": 2.0,
+      "B_in": 0.065,
+      "S_max_ksi": 20.0,
+      "R_base": 0.1,
+      "n_block": 2500,
+      "YS_ksi": 141.0,
+      "UTS_ksi": 168.0,
+      "Kc_ksi_sqrt_in": 90.85,
+      "m_paris": 2.2,
+      "dK_th_ksi_sqrt_in": 2.83,
+      "ca_calibration": [
+        {
+          "id": "Ti350_CA_1",
+          "a0_in": 0.149,
+          "cycles": 70143
+        }
+      ],
+      "va_tests": [
+        {
+          "id": "Ti350_OL_1.5",
+          "kind": "OL",
+          "a0_in": 0.149,
+          "ol_ratio": 1.5,
+          "ul_ratio": null,
+          "cycles": 89294
+        },
+        {
+          "id": "Ti350_OL_1.75",
+          "kind": "OL",
+          "a0_in": 0.149,
+          "ol_ratio": 1.75,
+          "ul_ratio": null,
+          "cycles": 437674
+        },
+        {
+          "id": "Ti350_OL_2.0",
+          "kind": "OL",
+          "a0_in": 0.149,
+          "ol_ratio": 2.0,
+          "ul_ratio": null,
+          "cycles": 2683572
+        },
+        {
+          "id": "Ti350_OL_2.5",
+          "kind": "OL",
+          "a0_in": 0.15,
+          "ol_ratio": 2.5,
+          "ul_ratio": null,
+          "cycles": 5871936
+        },
+        {
+          "id": "Ti350_OL_3.0",
+          "kind": "OL",
+          "a0_in": 0.15,
+          "ol_ratio": 3.0,
+          "ul_ratio": null,
+          "cycles": 3516405
+        },
+        {
+          "id": "Ti350_OL_3.5",
+          "kind": "OL",
+          "a0_in": 0.151,
+          "ol_ratio": 3.5,
+          "ul_ratio": null,
+          "cycles": 2541015
+        },
+        {
+          "id": "Ti350_OLUL_2.5_-1.0",
+          "kind": "OLUL",
+          "a0_in": 0.149,
+          "ol_ratio": 2.5,
+          "ul_ratio": -1.0,
+          "cycles": 4051619
+        },
+        {
+          "id": "Ti350_OLUL_2.5_-2.0_a",
+          "kind": "OLUL",
+          "a0_in": 0.151,
+          "ol_ratio": 2.5,
+          "ul_ratio": -2.0,
+          "cycles": 3186273
+        },
+        {
+          "id": "Ti350_OLUL_2.5_-2.0_b",
+          "kind": "OLUL",
+          "a0_in": 0.15,
+          "ol_ratio": 2.5,
+          "ul_ratio": -2.0,
+          "cycles": 3248419
+        },
+        {
+          "id": "Ti350_OLUL_2.5_-3.0",
+          "kind": "OLUL",
+          "a0_in": 0.15,
+          "ol_ratio": 2.5,
+          "ul_ratio": -3.0,
+          "cycles": 2293416
+        }
+      ],
+      "parameter_provenance": {
+        "YS_ksi": "141.0 ksi — Phillips (1999) NASA/TM-1999-208995 Table 1, p. 7 (L-T Ti62222STA sheet, 350 F).",
+        "UTS_ksi": "168.0 ksi — Phillips (1999) NASA/TM-1999-208995 Table 1, p. 7 (L-T Ti62222STA sheet, 350 F).",
+        "Kc_ksi_sqrt_in": "90.85 ksi*sqrt(in) — RT CA-precracked mean from Phillips (1999) Table 4 carried forward as a conservative floor (Phillips 1999 ran no static fracture tests at 350 F; Brewer et al. 1996 NTRS 20040110434 p. 3 and Smith & Piascik 2001 p. 16 document non-decreasing/higher toughness from 24 C to 177 C). Replaces unverified v1 estimate 95.0.",
+        "m_paris": "2.2 (dimensionless) — Smith & Piascik (2001) NASA/TM-2001-210830, p. 11 & Fig. 18 (0.065-in Ti 6-2-2-2-2 sheet at 177 C / 350 F, T-L Paris-regime power law; L-T and T-L are nearly identical in cross-rolled sheet, p. 3 & p. 16).",
+        "dK_th_ksi_sqrt_in": "2.83 ksi*sqrt(in) (3.11 MPa*sqrt(m) / 1.098843425) — Smith & Piascik (2001) NASA/TM-2001-210830, Table V, p. 20 (T-L Ti 6-2-2-2-2 sheet at 177 C / 350 F, constant R = 0.10)."
+      }
+    }
+  },
+  "unit_conversions": {
+    "MPa_sqrt_m_per_ksi_sqrt_in": 1.098843425,
+    "note": "1 ksi = 6.894757293168 MPa, 1 in = 0.0254 m => 1 ksi*sqrt(in) = 1.098843425 MPa*sqrt(m)."
+  }
+}

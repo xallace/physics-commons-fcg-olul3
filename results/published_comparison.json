@@ -1,0 +1,62 @@
+{
+  "digitisation_check": {
+    "max_abs_log10_residual": 0.007614941559805466,
+    "n_symbols": 24,
+    "notes": [
+      "figure symbol at ratio 3.750 matched to Table 1 ratio 3.5 (life 2501 cycles)"
+    ],
+    "rms_log10_residual": 0.0037473530033442703
+  },
+  "models": {
+    "FASTRAN-II, constant alpha = 2 (Newman 1997 Fig. 4, dashed)": {
+      "bias": -0.27027385566949597,
+      "f2": 0.2777777777777778,
+      "f3": 0.4444444444444444,
+      "max_abs": 1.2218768182003235,
+      "n": 18,
+      "rmse": 0.7420365246271778
+    },
+    "FASTRAN-II, constraint loss alpha 2 to 1 (Newman 1997 Fig. 4, solid)": {
+      "bias": -0.048809650222822874,
+      "ca_limit_log10_error": -0.091654142706866,
+      "f2": 0.7777777777777778,
+      "f3": 0.8333333333333334,
+      "max_abs": 0.717187615035022,
+      "n": 18,
+      "rmse": 0.3141640926298157
+    },
+    "bundled baseline_mod_willenborg.py": {
+      "bias": 0.11707550449207285,
+      "f2": 0.3888888888888889,
+      "f3": 0.5555555555555556,
+      "max_abs": 1.1461280356782386,
+      "n": 18,
+      "rmse": 0.5086490439030836
+    },
+    "bundled baseline_paris.py": {
+      "bias": -0.8937782530421039,
+      "f2": 0.2222222222222222,
+      "f3": 0.2777777777777778,
+      "max_abs": 1.842450115988953,
+      "n": 18,
+      "rmse": 1.109093018024353
+    },
+    "bundled baseline_wheeler.py": {
+      "bias": -0.28117549648585444,
+      "f2": 0.4444444444444444,
+      "f3": 0.5555555555555556,
+      "max_abs": 1.0891224493303415,
+      "n": 18,
+      "rmse": 0.6345779119305297
+    },
+    "bundled baseline_willenborg.py": {
+      "bias": 0.10900902781652975,
+      "f2": 0.3888888888888889,
+      "f3": 0.5,
+      "max_abs": 1.1461280356782386,
+      "n": 18,
+      "rmse": 0.5129237663361352
+    }
+  },
+  "subset": "Al2024T3_RT periodic overload (S_UL = S_min), n = 18, Dawicke 1997 Table 1"
+}
